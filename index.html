@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praxis 5086 Study Buddy • One-Stop Exam Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600&amp;display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .heading-font { font-family: 'Poppins', system_ui, sans-serif; font-weight: 600; }
+        .nav-link { transition: all 0.2s ease; }
+        .nav-link:hover, .nav-link.active { color: #6366f1; background-color: #f1e7ff; }
+        .section-card { transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow 0.2s; }
+        .section-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+        /* Header fix: prevent logo/nav from covering content */
+        main { padding-top: 1rem; }
+        nav { z-index: 50; }
+        .logo-text { font-size: 1.25rem; line-height: 1.1; }
+        @media (max-width: 768px) { .logo-text { font-size: 1.1rem; } }
+
+        /* Dark mode styles for readability */
+        html.dark body { background-color: #0f172a; color: #e2e8f0; }
+        html.dark .bg-white { background-color: #1e2937 !important; }
+        html.dark .text-slate-800 { color: #e2e8f0 !important; }
+        html.dark .text-slate-600 { color: #94a3b8 !important; }
+        html.dark .text-slate-500 { color: #64748b !important; }
+        html.dark .border-slate-200 { border-color: #334155 !important; }
+        html.dark .border-indigo-100 { border-color: #1e3a8a !important; }
+        html.dark .border-indigo-200 { border-color: #1e40af !important; }
+        html.dark .bg-slate-50 { background-color: #0f172a !important; }
+        html.dark .bg-emerald-50 { background-color: #064e3b !important; }
+        html.dark .bg-rose-50 { background-color: #4c1d95 !important; }
+        html.dark .pastel-bg-purple,
+        html.dark .pastel-bg-blue,
+        html.dark .pastel-bg-green,
+        html.dark .pastel-bg-yellow,
+        html.dark .pastel-bg-teal,
+        html.dark .pastel-bg-pink { filter: brightness(0.7) saturate(0.8); }
+        html.dark .nav-link:hover, html.dark .nav-link.active { background-color: #312e81; color: #a5b4fc; }
+        html.dark #dark-toggle { background-color: #1e2937; border-color: #334155; color: #94a3b8; }
+        html.dark .mnemonic-card { background-color: #1e2937; border-color: #334155; }
+        html.dark .study-card { background-color: #1e2937; border-color: #334155; }
+        html.dark .quiz-option { border-color: #334155; }
+        html.dark .quiz-option:hover { background-color: #334155; }
+        html.dark .explanation { background-color: #1e2937; }
+        html.dark .border-rose-200 { border-color: #581c87; }
+        html.dark .border-indigo-200 { border-color: #1e3a8a; }
+        html.dark .border-emerald-200 { border-color: #065f46; }
+        html.dark .border-amber-200 { border-color: #78350f; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Optional thin banner (dismissible) -->
+    <div id="update-banner" class="bg-emerald-600 text-white text-[10px] py-0.5 px-2 text-center font-medium tracking-wide hidden">
+        Government timeline challenge and expanded practice test available. 
+        <button onclick="dismissBanner()" class="underline ml-1">Dismiss</button>
+    </div>
+    <script>
+      (function(){
+        const b = document.getElementById('update-banner');
+        if (localStorage.getItem('praxisBannerDismissed') === '1' && b) b.style.display = 'none';
+        window.dismissBanner = function(){ if(b){ b.style.display='none'; localStorage.setItem('praxisBannerDismissed','1'); } };
+      })();
+    </script>
+
+    <!-- Top Navigation -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-screen-xl mx-auto px-4">
+            <div class="flex items-center justify-between h-14">
+                <!-- Logo (shorter to avoid covering) -->
+                <div class="flex items-center gap-x-2 min-w-0">
+                    <div class="flex items-center justify-center w-8 h-8 bg-gradient-to-br from-indigo-500 to-violet-500 text-white rounded-2xl flex-shrink-0">
+                        <i class="fa-solid fa-book-open text-base"></i>
+                    </div>
+                    <div class="font-bold heading-font tracking-tight logo-text whitespace-nowrap">Praxis 5086 Study Buddy</div>
+                </div>
+
+                <!-- Desktop Nav - all point to separate .html pages -->
+                <div class="hidden md:flex items-center gap-x-1 text-sm">
+                    <a href="index.html" class="nav-link px-2.5 py-1 rounded-full text-slate-600 hover:text-indigo-600 font-medium">Hub</a>
+                    <a href="us-history.html" class="nav-link px-2.5 py-1 rounded-full text-slate-600 hover:text-indigo-600 font-medium">US History</a>
+                    <a href="world-history.html" class="nav-link px-2.5 py-1 rounded-full text-slate-600 hover:text-indigo-600 font-medium">World</a>
+                    <a href="government.html" class="nav-link px-2.5 py-1 rounded-full text-slate-600 hover:text-indigo-600 font-medium">Gov</a>
+                    <a href="economics.html" class="nav-link px-2.5 py-1 rounded-full text-slate-600 hover:text-indigo-600 font-medium">Econ</a>
+                    <a href="geography.html" class="nav-link px-2.5 py-1 rounded-full text-slate-600 hover:text-indigo-600 font-medium">Geo</a>
+                    <a href="behavioral.html" class="nav-link px-2.5 py-1 rounded-full text-slate-600 hover:text-indigo-600 font-medium">Behav</a>
+                    <a href="interpretation.html" class="nav-link px-2.5 py-1 rounded-full text-slate-600 hover:text-indigo-600 font-medium">Interp/Essay Examples</a>
+                    <a href="full-practice.html" class="nav-link px-2.5 py-1 rounded-full bg-emerald-600 text-white font-semibold">Full Practice Test</a>
+                </div>
+
+                <!-- Right side -->
+                <div class="flex items-center gap-x-2">
+                    <button id="dark-toggle" class="flex items-center justify-center w-8 h-8 bg-white border border-slate-200 text-slate-600 rounded-2xl hover:bg-slate-100 text-sm" title="Toggle dark mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button onclick="showHowToModal()" class="text-xs px-3 py-1.5 bg-white border border-indigo-200 text-indigo-700 rounded-2xl font-medium hidden sm:inline">
+                        How to Use
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-8 h-8 bg-white border border-slate-200 text-slate-600 rounded-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden fixed inset-0 bg-black/30 z-[60]">
+        <div onclick="event.target.id === 'mobile-drawer' && closeMobileDrawer()" class="absolute inset-0"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-72 bg-white shadow-xl p-5 overflow-auto">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-semibold">Jump to Page</span>
+                <button onclick="closeMobileDrawer()" class="text-xl leading-none">&times;</button>
+            </div>
+            <div class="flex flex-col gap-y-1 text-sm" id="mobile-nav-links">
+                <!-- Populated by JS below -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero / Intro -->
+    <div class="max-w-screen-xl mx-auto px-4 pt-6 pb-4">
+        <div class="max-w-3xl">
+
+            <div class="max-w-2xl">
+                <div class="flex items-center gap-x-3 mb-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-sm">P</div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-semibold tracking-tight">Praxis 5086 Study Buddy</div>
+                        <div class="text-sm text-slate-500 -mt-0.5">Official-aligned • Audio-visual focused • Free</div>
+                    </div>
+                </div>
+                <p class="text-lg text-slate-600">One-stop prep for the Praxis Social Studies: Content and Interpretation (5086) exam. Bite-sized content, mnemonics, videos, flashcards, quizzes, and <strong>drag-and-drop timeline challenges</strong> (great for “how did X develop over time” essay prompts) — each major section on its <strong>own dedicated page</strong>.</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-3 mt-5">
+                <a href="full-practice.html" 
+                   class="flex items-center gap-x-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white rounded-3xl font-semibold shadow-sm">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span>Take the Full Practice Test (own page)</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dedicated Pages Grid -->
+    <div id="modules" class="max-w-screen-xl mx-auto px-4 pb-8">
+        <div class="mb-3">
+            <h2 class="text-xl font-semibold">Dedicated Pages (click any — each section is its own clean file)</h2>
+            <p class="text-sm text-slate-500">Each major topic has its own focused page with high-yield summaries, mnemonics, short recommended videos, interactive flashcards, practice questions, and timeline challenges (on the history pages). The full practice test page offers a large mixed timed exam for realistic review.</p>
+            <div class="mt-2 p-2 bg-indigo-50 border border-indigo-200 rounded-xl text-xs text-slate-700">
+                <strong>Study tip:</strong> Each page focuses only on what the real 5086 tests for that category. Use the blurbs at the top of each section page to know exactly what to prioritize (and what to skip).
+            </div>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <a href="us-history.html" class="section-card block bg-white border border-blue-200 hover:border-blue-400 rounded-2xl p-4">
+                <div class="font-semibold text-blue-700">🇺🇸 United States History</div>
+                <div class="text-xs text-slate-500 mt-0.5">15% of exam • 15 Qs • Deep expandables • 12+ flashcards • Timeline drag & drop</div>
+            </a>
+            <a href="world-history.html" class="section-card block bg-white border border-emerald-200 hover:border-emerald-400 rounded-2xl p-4">
+                <div class="font-semibold text-emerald-700">🌍 World History</div>
+                <div class="text-xs text-slate-500 mt-0.5">15% of exam • 15 Qs • Deep expandables • 12+ flashcards • Timeline drag & drop</div>
+            </a>
+            <a href="government.html" class="section-card block bg-white border border-sky-200 hover:border-sky-400 rounded-2xl p-4">
+                <div class="font-semibold text-sky-700">🏛️ Government / Civics</div>
+                <div class="text-xs text-slate-500 mt-0.5">15% of exam • 15 Qs • Deep expandables • 12+ flashcards</div>
+            </a>
+            <a href="economics.html" class="section-card block bg-white border border-amber-200 hover:border-amber-400 rounded-2xl p-4">
+                <div class="font-semibold text-amber-700">💰 Economics</div>
+                <div class="text-xs text-slate-500 mt-0.5">11% of exam • 15 Qs • Deep expandables • 12+ flashcards</div>
+            </a>
+            <a href="geography.html" class="section-card block bg-white border border-teal-200 hover:border-teal-400 rounded-2xl p-4">
+                <div class="font-semibold text-teal-700">🗺️ Geography</div>
+                <div class="text-xs text-slate-500 mt-0.5">11% of exam • 15 Qs • Deep expandables • 12+ flashcards</div>
+            </a>
+            <a href="behavioral.html" class="section-card block bg-white border border-violet-200 hover:border-violet-400 rounded-2xl p-4">
+                <div class="font-semibold text-violet-700">🧠 Behavioral Sciences</div>
+                <div class="text-xs text-slate-500 mt-0.5">8% of exam • 15 Qs • Deep expandables • 12+ flashcards</div>
+            </a>
+            <a href="interpretation.html" class="section-card block bg-white border border-rose-200 hover:border-rose-400 rounded-2xl p-4">
+                <div class="font-semibold text-rose-700">🔍 Interpretation &amp; Essays</div>
+                <div class="text-xs text-slate-500 mt-0.5">25% (CR) • 15 sample questions + full model example answers</div>
+            </a>
+            <a href="full-practice.html" class="section-card block bg-emerald-600 text-white hover:bg-emerald-700 rounded-2xl p-4">
+                <div class="font-semibold">📝 Full Praxis Practice Test</div>
+                <div class="text-xs opacity-90 mt-0.5">Own dedicated page • Large ~80-question mixed test • 120-min timer • Full scoring + review</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Short Tips -->
+    <div class="max-w-screen-xl mx-auto px-4 pb-12">
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 text-sm">
+            <strong class="block mb-1">Quick Tips</strong>
+            <div class="grid md:grid-cols-3 gap-x-4 gap-y-1 text-slate-600 text-xs">
+                <div>• 60% active recall (quizzes/flashcards on the pages)</div>
+                <div>• Always connect across subjects for the essay section</div>
+                <div>• Time yourself on the Full Practice Test page</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6">
+        <div class="max-w-screen-xl mx-auto px-4 text-sm text-slate-600">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-y-3 text-xs">
+                <div>
+                    <strong>Praxis 5086 Study Buddy</strong> — One-stop prep.
+                </div>
+                <div class="flex flex-wrap gap-x-4">
+                    <a href="https://praxis.ets.org/" target="_blank" class="hover:text-indigo-600">Official ETS Site</a>
+                    <a href="https://praxis.ets.org/on/demandware.static/-/Library-Sites-ets-praxisLibrary/default/pdfs/5086.pdf" target="_blank" class="hover:text-indigo-600">Download 5086 Outline (PDF)</a>
+                    <span class="text-slate-400 hidden md:inline">•</span>
+                    <span>Open any .html file directly or via the hub.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- How to Use Modal (lightweight) -->
+    <div id="howto-modal" onclick="if (event.target.id === 'howto-modal') hideHowToModal()" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[70]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between mb-3">
+                <h3 class="font-semibold text-xl">How to Use</h3>
+                <button onclick="hideHowToModal()" class="text-2xl leading-none text-slate-400 hover:text-slate-700">&times;</button>
+            </div>
+            <ol class="space-y-2 text-sm list-decimal pl-5">
+                <li>Pick a topic from the cards above — each opens its own focused page.</li>
+                <li>Do the high-yield (all facts expandable), watch 2-3 short videos, flip flashcards, take the 15Q quiz.</li>
+                <li>Use the big Full Practice Test page for a realistic-length mixed exam.</li>
+                <li>Visit the Interpretation &amp; Essays page for the 15 sample questions + full model answers.</li>
+            </ol>
+            <button onclick="hideHowToModal()" class="mt-5 w-full py-2.5 bg-indigo-600 text-white font-semibold rounded-2xl text-sm">Got it</button>
+        </div>
+    </div>
+
+    <script>
+        function initTailwind() {
+            document.documentElement.style.setProperty('--accent', '#6366f1');
+        }
+
+        function setupMobileNav() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const drawer = document.getElementById('mobile-drawer');
+            const links = document.getElementById('mobile-nav-links');
+            if (!btn || !drawer || !links) return;
+
+            const pages = [
+                { href: 'index.html', label: 'Hub / Overview' },
+                { href: 'us-history.html', label: '🇺🇸 US History' },
+                { href: 'world-history.html', label: '🌍 World History' },
+                { href: 'government.html', label: '🏛️ Government / Civics' },
+                { href: 'economics.html', label: '💰 Economics' },
+                { href: 'geography.html', label: '🗺️ Geography' },
+                { href: 'behavioral.html', label: '🧠 Behavioral Sciences' },
+                { href: 'interpretation.html', label: '🔍 Interpretation & Essay Examples' },
+                { href: 'full-practice.html', label: '📝 Full Practice Test' }
+            ];
+
+            links.innerHTML = '';
+            pages.forEach(p => {
+                const a = document.createElement('a');
+                a.href = p.href;
+                a.className = 'block px-3 py-2.5 rounded-2xl hover:bg-slate-100 text-slate-700 text-sm font-medium';
+                a.textContent = p.label;
+                a.onclick = () => closeMobileDrawer();
+                links.appendChild(a);
+            });
+
+            btn.addEventListener('click', () => drawer.classList.toggle('hidden'));
+        }
+
+        function closeMobileDrawer() {
+            const d = document.getElementById('mobile-drawer');
+            if (d) d.classList.add('hidden');
+        }
+
+        function showHowToModal() {
+            const m = document.getElementById('howto-modal');
+            if (m) m.classList.remove('hidden');
+        }
+        function hideHowToModal() {
+            const m = document.getElementById('howto-modal');
+            if (m) m.classList.add('hidden');
+        }
+
+        // Dark mode
+        function setupDarkMode() {
+            const toggle = document.getElementById('dark-toggle');
+            const html = document.documentElement;
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                if (toggle) toggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            }
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    html.classList.toggle('dark');
+                    const isDark = html.classList.contains('dark');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    toggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+                });
+            }
+        }
+
+        function initializeAll() {
+            initTailwind();
+            setupMobileNav();
+            setupDarkMode();
+            // Dismiss banner hint
+            console.log('%c[Praxis 5086] Hub ready.', 'color:#64748b');
+        }
+
+        window.onload = initializeAll;
+    </script>
+</body>
+</html>

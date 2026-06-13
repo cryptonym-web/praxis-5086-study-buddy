@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US History Module • Praxis 5086 Study Buddy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600&amp;display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .heading-font { font-family: 'Poppins', system_ui, sans-serif; font-weight: 600; }
+        .study-card { transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow 0.2s; }
+        .study-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05); }
+        .flashcard { perspective: 1000px; cursor: pointer; min-height: 140px; }
+        .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); transform-style: preserve-3d; }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+        .flashcard-back { transform: rotateY(180deg); }
+        .video-thumb { position: relative; width: 100%; padding-bottom: 56.25%; background-size: cover; background-position: center; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); cursor: pointer; text-decoration: none; color: inherit; display: block; }
+        .video-thumb .play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.875rem; gap: 0.5rem; transition: background 0.2s; }
+        .video-thumb:hover .play-overlay { background: rgba(0,0,0,0.55); }
+        .content-bullet { position: relative; padding-left: 1.25rem; }
+        .content-bullet:before { content: "✦"; position: absolute; left: 0; color: #6366f1; }
+        .mnemonic-card { transition: all 0.2s ease; }
+        .mnemonic-card:hover { transform: scale(1.01); }
+        details summary { cursor: pointer; user-select: none; }
+        details summary:hover { text-decoration: underline; }
+        /* Prevent header from covering content on scroll */
+        body { padding-top: 0; }
+        .max-w-screen-xl, main { padding-top: 0.5rem; }
+        nav { z-index: 50; }
+
+        /* Dark mode support */
+        html.dark body { background-color: #0f172a; color: #e2e8f0; }
+        html.dark .bg-white { background-color: #1e2937; }
+        html.dark .text-slate-600, html.dark .text-slate-500 { color: #cbd5e1; }
+        html.dark .border-slate-200 { border-color: #475569; }
+        html.dark .border-blue-200 { border-color: #1e3a8a; }
+        html.dark .bg-blue-100 { background-color: #1e3a8a; }
+        html.dark .bg-blue-50 { background-color: #1e3a8a !important; }
+        html.dark .mb-4.p-3 { color: #e2e8f0; }
+        html.dark #dark-toggle { background-color: #1e2937; border-color: #334155; color: #94a3b8; }
+        html.dark .mnemonic-card { background-color: #1e2937; border-color: #334155; }
+        html.dark .study-card { background-color: #1e2937; border-color: #334155; }
+        html.dark .quiz-option { border-color: #475569; background-color: #1e2937; color: #e2e8f0; }
+        html.dark .quiz-option:hover { background-color: #334155; }
+        html.dark .explanation { background-color: #1e2937; color: #e2e8f0; }
+        html.dark .flashcard-front, html.dark .flashcard-back { background-color: #1e2937; color: #e2e8f0; border-color: #475569; }
+        html.dark .timeline-item { background-color: #1e2937; border-color: #475569; color: #e2e8f0; }
+        html.dark .pastel-bg-purple { background-color: #312e81; }
+
+        /* Quiz highlight fixes for dark mode (correct/incorrect) */
+        html.dark .quiz-option.\!bg-emerald-100,
+        html.dark .quiz-option.bg-emerald-100 { background-color: #064e3b !important; color: #e2e8f0 !important; }
+        html.dark .quiz-option.\!bg-red-100,
+        html.dark .quiz-option.bg-red-100 { background-color: #7f1d1d !important; color: #e2e8f0 !important; }
+        html.dark .quiz-option.\!border-emerald-300,
+        html.dark .quiz-option.border-emerald-300 { border-color: #059669 !important; }
+        html.dark .quiz-option.\!border-red-300,
+        html.dark .quiz-option.border-red-300 { border-color: #dc2626 !important; }
+
+        /* Button fixes for dark mode (Reset quiz + Show Correct Sequence timeline using slate-100/200) */
+        html.dark .bg-slate-100,
+        html.dark .bg-slate-200 { background-color: #1e2937 !important; color: #f1f5f9 !important; }
+        html.dark .bg-slate-100:hover,
+        html.dark .bg-slate-200:hover { background-color: #334155 !important; }
+
+        /* Timeline show-correct / check results readable in dark */
+        html.dark .bg-emerald-50 { background-color: #064e3b !important; }
+        html.dark .bg-red-50 { background-color: #7f1d1d !important; }
+        html.dark .border-emerald-200 { border-color: #065f46 !important; }
+        html.dark .text-emerald-700,
+        html.dark .text-emerald-600 { color: #34d399 !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div class="bg-emerald-600 text-white text-xs py-1 px-3 text-center">✅ US History dedicated module • 15 questions • Deep expandable details • Timeline drag & drop • Return to <a href="index.html" class="underline">hub</a> for full test + sample essay examples</div>
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-screen-xl mx-auto px-4 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <a href="index.html" class="flex items-center gap-x-2 font-bold text-xl heading-font tracking-tight">← Praxis 5086 Hub</a>
+                <span class="text-slate-400">|</span>
+                <span class="font-semibold">US History Module</span>
+            </div>
+            <div class="flex items-center gap-x-2 text-sm">
+                <button id="dark-toggle" class="flex items-center justify-center w-8 h-8 bg-white border border-slate-200 text-slate-600 rounded-2xl hover:bg-slate-100 text-sm" title="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-screen-xl mx-auto px-4 py-6">
+        <div class="flex items-center gap-x-4 mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-white text-3xl overflow-hidden"><img src="images/washington.jpg" alt="George Washington cartoon" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div>
+                <h1 class="text-4xl heading-font">United States History</h1>
+                <div class="text-sm text-slate-600">15% of exam (18 selected-response questions) • High-yield facts, 15 practice questions, 12+ flashcards, 6+ mnemonics, short videos</div>
+            </div>
+        </div>
+
+        <div class="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-2xl text-sm">
+            <strong>What the test actually wants:</strong> Major themes and cause-effect (Founding compromises &amp; Constitution, expansion &amp; sectionalism, Civil War/Reconstruction amendments &amp; key cases, Civil Rights Movement).
+            <strong>What it does NOT test:</strong> Memorizing every date, president, or obscure minor event.
+        </div>
+
+        <div class="study-card bg-white border border-slate-200 rounded-3xl p-6 fun-shadow">
+            <!-- High-Yield Summary - restructured: brief visible + deep additional info in details -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-2 flex items-center gap-x-2"><i class="fa-solid fa-list-check text-blue-500"></i> High-Yield Summary (brief + deep expansions)</h3>
+                <div class="text-sm bite-size space-y-2">
+                    <div><strong>Founding Era &amp; Constitution:</strong> Articles of Confederation weaknesses → 1787 Convention. Great Compromise, 3/5 Compromise, Federalism. Federalists vs Anti-Federalists, Bill of Rights.
+                        <details class="mt-1 ml-4"><summary class="cursor-pointer text-blue-600 hover:underline text-xs">Additional information</summary>
+                            <div class="mt-1 text-xs text-slate-600"><ul class="list-disc pl-4 space-y-0.5"><li>Iroquois Confederacy's Great Law of Peace (c. 1142, upstate NY/Great Lakes region, Haudenosaunee peoples) often cited as influence on Founders' ideas of union/federalism. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> The Great Law of Peace (Gayanashagowa) created a confederacy with consensus decision-making among 5-6 nations; influenced Franklin, Jefferson, and others on federal structures and representation (who: Iroquois leaders; what: oral constitution; when/where: pre-colonial Americas; why: model for uniting diverse groups without central tyranny).</span></details></li><li>French &amp; Indian War (Seven Years' War, 1754-1763, North America/Europe) left Britain deeply in debt → led to taxes sparking the Revolution. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Britain defeated France/Spain; gained vast territory but faced massive war costs; Proclamation of 1763 limited colonial expansion westward (who: British vs French &amp; Native allies; what: global imperial war; when/where: Ohio Valley to Europe/India; why: debt + new taxes like Stamp Act 1765 fueled colonial resistance).</span></details></li><li><li>George Washington (presided at the 1787 Constitutional Convention, first President 1789-1797): Who - Virginia planter and Revolutionary War general. What - Served as the unifying, non-partisan presiding officer at the Convention (spoke little but lent credibility); established precedents as first President (cabinet, two-term limit, neutrality). When/Where - 1787 Philadelphia and 1789-1797 US. Why - His stature helped secure ratification and set the tone for a strong but restrained executive; model of republican virtue.</li><li>James Madison ("Father of the Constitution", primary author of the Virginia Plan and Bill of Rights): Who - Virginia delegate, later 4th President. What - Drafted much of the Constitution's framework (separation of powers, federalism, checks and balances); led the push for the Bill of Rights as the first 10 amendments. When/Where - 1787 Philadelphia Convention and 1789-1791 Congress. Why - His notes and writings are the best record of the framers' intent; central to understanding the structure of US government and individual rights protections.</li><li>Alexander Hamilton (author of most Federalist Papers 1787-88, advocate for strong central government): Who - New York delegate and aide to Washington. What - Co-wrote the Federalist Papers to promote ratification (emphasizing energy in the executive, judicial review, and national powers); as first Treasury Secretary pushed for the Bank of the US, assumption of state debts, and tariffs. When/Where - 1787-1788 NY essays and 1789-1795 Treasury Department. Why - His vision shaped the financial system and loose construction of the Constitution; contrasts with Jeffersonian views in early party politics.</li>. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Washington as unifying figure (presided but spoke little); Madison as primary architect of Constitution and Bill of Rights (with Jefferson); Hamilton as advocate for strong national government, financial system (Bank of US), and executive energy in Federalist Papers (who: Founders; what: key roles in framing/ratifying; when/where: Philadelphia 1787, NY essays; why: shaped federal structure, checks, and economic policy tested on exam).</span></details></li><li>3/5 Compromise (1787 Constitutional Convention, Philadelphia): counted enslaved people for representation &amp; taxation (not full citizens) — boosted Southern power in Congress/EC until 13th Amendment. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> This compromise increased Southern representation in House and Electoral College (e.g., 3/5 of enslaved population counted) without granting full citizenship or voting rights; reflected North-South tensions over slavery (who: delegates like Sherman, Pinckney; what: constitutional bargain; when/where: 1787 PA; why: allowed ratification by balancing power, later fueled sectionalism and Civil War).</span></details></li><li>High-yield: questions frequently test large vs small state balance and the bicameral outcome (Senate equal, House population-based).</li></ul></div>
+                        </details>
+                    </div>
+                    <div><strong>Expansion &amp; Sectionalism:</strong> Louisiana Purchase 1803, Manifest Destiny, Mexican-American War, Missouri Compromise 1820, Compromise of 1850, Kansas-Nebraska Act 1854 ("Bleeding Kansas").
+                        <details class="mt-1 ml-4"><summary class="cursor-pointer text-blue-600 hover:underline text-xs">Additional information</summary>
+                            <div class="mt-1 text-xs text-slate-600"><ul class="list-disc pl-4 space-y-0.5"><li>Louisiana Purchase (1803, from France for $15M, territory from Mississippi to Rockies) doubled U.S. territory and immediately raised slavery extension questions in new lands. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Jefferson's purchase from Napoleon (who: Jefferson, Livingston, Monroe negotiating; what: largest land acquisition; when/where: 1803, New Orleans/Paris; why: secured Mississippi trade, doubled size but sparked constitutional debate on implied powers and future slavery debates leading to Civil War).</span></details></li><li>Missouri Compromise (1820, Henry Clay): drew 36°30' line to keep Senate balance (free vs slave states) in the Louisiana Territory.</li><li>Compromise of 1850 (Henry Clay/Daniel Webster): California free; stronger fugitive slave law; popular sovereignty in Utah/NM — last big attempt at sectional balance. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Included California as free state, Fugitive Slave Act enforcement, and popular sovereignty in some territories; delayed but did not resolve conflict (who: Clay, Webster, Calhoun; what: series of bills; when/where: 1850 Congress; why: after Mexican War gains, tried to appease both sides but inflamed abolitionists and South).</span></details></li><li>Kansas-Nebraska Act (1854, Stephen Douglas): repealed Missouri line, allowed popular sovereignty → "Bleeding Kansas" violence (pro/anti-slavery settlers fighting).</li><li>Dred Scott (1857, Supreme Court): Court declared Missouri Compromise unconstitutional + denied Black citizenship (escalated tensions). <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Chief Justice Taney ruled African Americans could not be citizens and Congress could not ban slavery in territories (who: Dred Scott, Roger Taney; what: infamous decision; when/where: 1857 Washington DC; why: struck down congressional power over slavery, pushed North toward Republican Party and war).</span></details></li><li>Mexican-American War (1846-1848, Polk administration, lands from Texas to California) added huge territory, intensifying the slavery debate (high-yield for cause-effect/timeline sequencing).</li></ul></div>
+                        </details>
+                    </div>
+                    <div><strong>Civil War &amp; Reconstruction:</strong> Causes (slavery, tariffs, states' rights); 13th (1865 abolish slavery), 14th (1868 citizenship/equal protection), 15th (1870 voting) Amendments; Freedmen's Bureau, Black Codes, Jim Crow, Plessy v. Ferguson (1896).
+                        <details class="mt-1 ml-4"><summary class="cursor-pointer text-blue-600 hover:underline text-xs">Additional information</summary>
+                            <div class="mt-1 text-xs text-slate-600"><ul class="list-disc pl-4 space-y-0.5"><li>Lincoln's 1860 election (Republican, anti-slavery platform) triggered secession of 11 Southern states (Dec 1860-April 1861, starting with South Carolina) forming the Confederacy.</li><li>Emancipation Proclamation (Jan 1, 1863, Lincoln): freed slaves only in Confederate-held areas; reframed war as anti-slavery crusade. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Applied only to areas in rebellion (not border states); allowed Black enlistment in Union Army (~180k served); shifted international opinion (Britain/France) against the Confederacy (who: Lincoln; what: executive order; when/where: 1863 DC; why: military necessity + moral turning point after Antietam).</span></details></li><li>Gettysburg Address (Nov 1863, Lincoln at Gettysburg battlefield, PA): redefined the war as test of "government of the people, by the people, for the people."</li><li>Reconstruction amendments (13th abolish slavery 1865; 14th citizenship/equal protection 1868; 15th Black male vote 1870, ratified during/after war) later undermined by Black Codes, Jim Crow, Plessy v. Ferguson (1896 "separate but equal" — overturned by Brown 1954). <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> 13th ended legal slavery (except as punishment); 14th defined citizenship and equal protection (basis for later civil rights cases); 15th prohibited race-based voting restrictions for men (who: Radical Republicans in Congress; what: constitutional amendments; when/where: 1865-1870 US; why: protected freed slaves but enforcement failed after 1877 Compromise, leading to Jim Crow era).</span></details></li><li>14th Amendment Equal Protection &amp; Due Process clauses are among the most tested constitutional provisions ever.</li><li>Freedmen's Bureau (1865-1872, War Dept): provided education/aid to freedpeople but was underfunded/short-lived (vetoed by Johnson, later restored).</li><li>These appear in both US History content questions and Interpretation (source analysis of amendments/speeches).</li></ul></div>
+                        </details>
+                    </div>
+                    <div><strong>Landmark Supreme Court Cases:</strong> Marbury v. Madison (1803 — judicial review), McCulloch v. Maryland (1819 — implied powers + federal supremacy), Brown v. Board (1954 — overturned Plessy), Miranda v. Arizona (1966 — rights advisements).
+                        <details class="mt-1 ml-4"><summary class="cursor-pointer text-blue-600 hover:underline text-xs">Additional information</summary>
+                            <div class="mt-1 text-xs text-slate-600"><ul class="list-disc pl-4 space-y-0.5"><li>Marbury v. Madison (1803, Marshall Court): established judicial review — Court can declare acts of Congress unconstitutional (judiciary as co-equal branch). <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Marbury sued Madison for commission (who: William Marbury, James Madison, Chief Justice John Marshall; what: first use of judicial review; when/where: 1803 Washington DC; why: asserted Court's power to review constitutionality, balanced branches, foundational for checks and balances tested on exam).</span></details></li><li>McCulloch v. Maryland (1819, Marshall Court): upheld national bank + implied powers; states cannot tax federal institutions ("power to tax involves power to destroy"). <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Maryland tried to tax Bank of US (who: James McCulloch, state of MD; what: implied powers from Necessary &amp; Proper Clause; when/where: 1819; why: strengthened federal supremacy over states, broad interpretation of Constitution).</span></details></li><li>Brown v. Board (1954, Warren Court): used 14th Equal Protection to end legal school segregation; sparked modern Civil Rights Movement. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Overturned "separate but equal" from Plessy (1896); Thurgood Marshall (NAACP) argued; unanimous decision (who: Oliver Brown, Linda Brown, Earl Warren; what: school desegregation; when/where: 1954 Topeka KS/DC; why: ended legal segregation in public schools, energized CRM, led to Little Rock crisis and massive resistance).</span></details></li><li>Miranda v. Arizona (1966, Warren Court): required police to inform suspects of 5th/6th Amendment rights before interrogation (Miranda warnings).</li><li>Other high-yield cases: Gibbons v. Ogden (1824, commerce clause broad federal power), Tinker v. Des Moines (1969, student speech rights), Schenck v. U.S. (1919, "clear and present danger" limit on speech).</li><li>These cases are central to both US History and Government and frequently appear in Interpretation/source-analysis questions.</li></ul></div>
+                        </details>
+                    </div>
+                    <div><strong>20th Century &amp; Civil Rights:</strong> Progressive Era, New Deal, WWII homefront, Cold War, Civil Rights Movement (Brown 1954, CRA 1964, VRA 1965, MLK, Malcolm X).
+                        <details class="mt-1 ml-4"><summary class="cursor-pointer text-blue-600 hover:underline text-xs">Additional information</summary>
+                            <div class="mt-1 text-xs text-slate-600"><ul class="list-disc pl-4 space-y-0.5"><li>Progressive Era (1890s-1920s): muckrakers (Ida Tarbell, Upton Sinclair) exposed corruption; amendments (16th income tax 1913, 17th direct Senate 1913, 18th Prohibition 1919, 19th women's suffrage 1920) responded to industrialization, urbanization, political machines. <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Muckrakers used journalism (who: Lincoln Steffens "Shame of the Cities"; what: expose trusts, meatpacking, city bosses; when/where: early 1900s US; why: led to reforms like FDA, antitrust, direct democracy tools like initiative/referendum).</span></details></li><li>New Deal (FDR, 1933-1939): massive expansion of federal role (CCC, WPA, Social Security 1935, Wagner Act/labor rights); initially resisted by Court (e.g. Schechter) then upheld (Court packing threat). <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Programs like Social Security, FDIC, and labor protections permanently expanded the role of the federal government in the economy and welfare (who: FDR, Harry Hopkins; what: relief/recovery/reform; when/where: Great Depression 1930s DC; why: response to 25% unemployment, bank failures; shifted US to modern welfare state, tested in Government section too).</span></details></li><li>Civil Rights Movement timeline: Brown (1954 catalyst) → Montgomery Bus Boycott (1955-56, Rosa Parks/MLK) → Little Rock (1957, 9 students) → Sit-ins (1960 Greensboro)/Freedom Rides → March on Washington (1963, MLK "I Have a Dream") → CRA 1964 (public accommodations, LBJ) → VRA 1965 (ended literacy tests/poll taxes, LBJ). <details class="inline ml-1"><summary class="cursor-pointer text-blue-600 hover:underline text-[10px]">more</summary><span class="text-[10px]"> Key leaders included MLK (SCLC, nonviolence, assassinated 1968), Malcolm X (Nation of Islam then more mainstream, assassinated 1965), and organizations like NAACP (legal), SCLC (churches), SNCC (students), CORE (rides) (who: MLK, Rosa Parks, Medgar Evers, Fannie Lou Hamer; what: nonviolent direct action + legislation; when/where: 1954-1965 South + DC; why: ended legal Jim Crow, but de facto segregation and economic inequality persisted; high-yield for cause-effect and cross with Government/Behavioral).</span></details></li><li>Great Migration (1910-1970, ~6M African Americans from South to North/West cities like Chicago, Detroit, NY) + urbanization cross into Geography (spatial patterns, urban growth) and Behavioral (social change, conformity studies, race relations).</li><li>High-yield for cause-effect chains, amendment application, and cross-disciplinary questions.</li></ul></div>
+                        </details>
+                    </div>
+                    <div class="text-[10px] mt-2 text-slate-500">Timeline challenge events (practice sequencing these exact milestones for "change over time" essays): 1776 Declaration → 1787 Constitution → 1803 Louisiana Purchase → 1820 Missouri Compromise → 1854 Kansas-Nebraska → 1861 Civil War begins → 1865 13th Amendment/Civil War ends → 1896 Plessy → 1954 Brown → 1964-65 CRA/VRA.</div>
+                </div>
+            </div>
+
+            <!-- Mnemonics (expanded) -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-2 flex items-center gap-x-2"><i class="fa-solid fa-magic text-violet-500"></i> 6+ Mnemonics &amp; Study Hints</h3>
+                <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                    <div class="mnemonic-card pastel-bg-purple p-3 rounded-2xl"><strong class="block text-violet-700">RAPPS (1st Amendment)</strong> <span class="text-xs">Religion, Assembly, Petition, Press, Speech</span></div>
+                    <div class="mnemonic-card pastel-bg-purple p-3 rounded-2xl"><strong class="block text-violet-700">"Great Big 3/5"</strong> <span class="text-xs">Great Compromise = bicameral (Senate equal + House population); 3/5 = representation &amp; taxation count</span></div>
+                    <div class="mnemonic-card pastel-bg-purple p-3 rounded-2xl"><strong class="block text-violet-700">Feds vs Antis</strong> <span class="text-xs">Federalists supported Constitution; Anti-Federalists demanded Bill of Rights</span></div>
+                    <div class="mnemonic-card pastel-bg-purple p-3 rounded-2xl"><strong class="block text-violet-700">Timeline Parade</strong> <span class="text-xs">Washington (Constitution/founding) → Lincoln (Civil War/preservation + Emancipation) → MLK (Civil Rights/equality)</span></div>
+                    <div class="mnemonic-card pastel-bg-purple p-3 rounded-2xl"><strong class="block text-violet-700">13-15 Free, Citizen, Vote</strong> <span class="text-xs">13th abolishes slavery; 14th citizenship + equal protection; 15th Black male suffrage</span></div>
+                    <div class="mnemonic-card pastel-bg-purple p-3 rounded-2xl"><strong class="block text-violet-700">Marbury = Judicial Review; McCulloch = Implied Powers + Supremacy</strong> <span class="text-xs">Two early Marshall cases that strengthened the national government and the Court</span></div>
+                </div>
+            </div>
+
+            <!-- Videos -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-3 flex items-center gap-x-2"><i class="fa-brands fa-youtube text-red-500"></i> Video Vault (short &amp; focused • click thumbnail)</h3>
+                <div class="grid md:grid-cols-5 gap-4 text-sm">
+                    <div>
+                        <div class="text-xs font-semibold mb-1 text-red-600">Crash Course US History #8 • ~9 min</div>
+                        <a class="video-thumb" href="https://www.youtube.com/watch?v=bO7FQsCcbD8" target="_blank" style="background-image: url(https://img.youtube.com/vi/bO7FQsCcbD8/hqdefault.jpg)"><div class="play-overlay"><i class="fa-solid fa-play"></i> Watch</div></a>
+                        <a href="https://www.youtube.com/watch?v=bO7FQsCcbD8" target="_blank" class="text-xs text-indigo-600 hover:underline">Constitution, Articles, Federalism</a>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold mb-1 text-red-600">Crash Course Gov #5 • ~8 min</div>
+                        <a class="video-thumb" href="https://www.youtube.com/watch?v=kCCmuftyj8A" target="_blank" style="background-image: url(https://img.youtube.com/vi/kCCmuftyj8A/hqdefault.jpg)"><div class="play-overlay"><i class="fa-solid fa-play"></i> Watch</div></a>
+                        <a href="https://www.youtube.com/watch?v=kCCmuftyj8A" target="_blank" class="text-xs text-indigo-600 hover:underline">Great Compromise &amp; 3/5</a>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold mb-1 text-red-600">Civil Rights &amp; Liberties • ~8 min</div>
+                        <a class="video-thumb" href="https://www.youtube.com/watch?v=kbwsF-A2sTg" target="_blank" style="background-image: url(https://img.youtube.com/vi/kbwsF-A2sTg/hqdefault.jpg)"><div class="play-overlay"><i class="fa-solid fa-play"></i> Watch</div></a>
+                        <a href="https://www.youtube.com/watch?v=kbwsF-A2sTg" target="_blank" class="text-xs text-indigo-600 hover:underline">Bill of Rights &amp; key cases</a>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold mb-1 text-red-600">The Civil War • ~12 min</div>
+                        <a class="video-thumb" href="https://www.youtube.com/watch?v=rY9zHNOjGrs" target="_blank" style="background-image:url(https://img.youtube.com/vi/rY9zHNOjGrs/hqdefault.jpg)"><div class="play-overlay"><i class="fa-solid fa-play"></i> Watch</div></a>
+                        <a href="https://www.youtube.com/watch?v=rY9zHNOjGrs" target="_blank" class="text-xs text-indigo-600 hover:underline">Civil War &amp; its causes</a>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold mb-1 text-red-600">Reconstruction • ~11 min</div>
+                        <a class="video-thumb" href="https://www.youtube.com/watch?v=jWmM2n6p3" target="_blank" style="background-image:url(https://img.youtube.com/vi/jWmM2n6p3/hqdefault.jpg)"><div class="play-overlay"><i class="fa-solid fa-play"></i> Watch</div></a>
+                        <a href="https://www.youtube.com/watch?v=jWmM2n6p3" target="_blank" class="text-xs text-indigo-600 hover:underline">Reconstruction era</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Drag & Drop Challenge -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-2 flex items-center gap-x-2"><i class="fa-solid fa-clock text-emerald-500"></i> Timeline Challenge — Drag to order (earliest → latest)</h3>
+                <p class="text-xs text-slate-600 mb-2">Drag the events into the correct chronological order (mouse on desktop; touch and drag on iPhone/iPad/Android). Excellent practice for essay prompts that ask you to “explain how X developed over time,” identify turning points, or analyze continuity and change (e.g., expansion of rights, growth of federal power, impact of industrialization).</p>
+                <div id="timeline-us-history" class="timeline-list bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5"></div>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button onclick="shuffleTimeline('us-history')" class="px-4 py-1.5 text-sm bg-white border border-slate-200 hover:bg-slate-100 rounded-2xl">Shuffle</button>
+                    <button onclick="checkTimelineOrder('us-history')" class="px-4 py-1.5 text-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-medium">Check My Order</button>
+                    <button onclick="showCorrectTimeline('us-history')" class="px-4 py-1.5 text-sm bg-slate-100 hover:bg-slate-200 rounded-2xl font-medium">Show Correct Sequence</button>
+                    <span id="timeline-us-history-feedback" class="text-sm font-medium ml-auto"></span>
+                </div>
+            </div>
+
+            <!-- Flashcards (12+) -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-3 flex items-center gap-x-2"><i class="fa-solid fa-sync text-emerald-500"></i> Interactive Flashcards (12+ — click/tap to flip)</h3>
+                <div id="flashcards-us-history" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+            </div>
+
+            <!-- Mini Quiz 15 Qs -->
+            <div>
+                <h3 class="font-semibold text-lg mb-3 flex items-center gap-x-2"><i class="fa-solid fa-question-circle text-orange-500"></i> Mini Quiz (15 questions)</h3>
+                <div id="quiz-us-history" class="mini-quiz space-y-4"></div>
+                <div class="mt-3 flex items-center gap-x-2">
+                    <button onclick="checkQuiz('us-history')" class="px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-2xl">Check My Answers</button>
+                    <button onclick="resetQuiz('us-history')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-sm rounded-2xl font-medium">Reset</button>
+                    <span id="quiz-us-history-score" class="text-sm font-semibold ml-auto"></span>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100">
+                <div class="flex justify-between items-center mb-2"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Key Facts Mastered</span></div>
+                <div id="checkboxes-us-history" class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 text-sm"></div>
+            </div>
+        </div>
+
+        <div class="mt-4 text-xs text-slate-500">Back to <a href="index.html" class="underline">main hub</a> for Full Practice Test and sample essay examples. Data aligned to ETS 5086 outline.</div>
+    </div>
+
+    <script>
+        function initTailwind() { document.documentElement.style.setProperty('--accent', '#6366f1'); }
+
+        const flashcardsData = {
+            'us-history': [
+                { front: "Great Compromise", back: "Created bicameral Congress: Senate (equal representation) + House (population-based)" },
+                { front: "3/5 Compromise", back: "Counted enslaved people as 3/5 for representation and taxation (increased Southern power)" },
+                { front: "Bill of Rights", back: "First 10 Amendments (1791) protecting individual liberties from the federal government" },
+                { front: "Federalism", back: "Division of power between national and state governments (enumerated, reserved, concurrent)" },
+                { front: "Brown v. Board (1954)", back: "Supreme Court ruling that segregated schools were unconstitutional (overturned Plessy)" },
+                { front: "13th, 14th, 15th Amendments", back: "Abolished slavery, granted citizenship & equal protection, Black male suffrage (Reconstruction)" },
+                { front: "Marbury v. Madison", back: "Established judicial review — Supreme Court can declare laws unconstitutional (1803)" },
+                { front: "McCulloch v. Maryland", back: "Upheld implied powers (necessary and proper) and federal supremacy (states can't tax federal)" },
+                { front: "Plessy v. Ferguson (1896)", back: "Upheld 'separate but equal' — later overturned by Brown (1954)" },
+                { front: "Miranda v. Arizona (1966)", back: "Required police to inform suspects of 5th & 6th Amendment rights before interrogation" },
+                { front: "Emancipation Proclamation (1863)", back: "Lincoln's order freeing slaves in Confederate territory; reframed the war morally" },
+                { front: "Dred Scott (1857)", back: "Denied Black citizenship and declared Missouri Compromise unconstitutional — inflamed tensions" }
+            ]
+        };
+
+        const quizData = {
+            'us-history': [
+                {q: "What did the Great Compromise establish?", options: ["A unicameral legislature", "A bicameral Congress with equal Senate representation and population-based House", "The 3/5 rule for all states", "Direct election of the president"], answer: 1, explanation: "The Great Compromise (Connecticut Compromise) created the current structure of Congress to satisfy both large and small states."},
+                {q: "Which amendment abolished slavery?", options: ["14th Amendment", "15th Amendment", "13th Amendment", "19th Amendment"], answer: 2, explanation: "The 13th Amendment (1865) formally abolished slavery in the United States."},
+                {q: "Brown v. Board of Education (1954) ruled that:", options: ["Separate but equal was constitutional", "Segregated public schools were unconstitutional", "The 3/5 Compromise was overturned", "States could nullify federal law"], answer: 1, explanation: "Brown overturned the 'separate but equal' doctrine from Plessy v. Ferguson in the area of public education."},
+                {q: "Marbury v. Madison established the principle of:", options: ["Popular sovereignty", "Judicial review", "Nullification", "Dual federalism"], answer: 1, explanation: "Chief Justice John Marshall's opinion created judicial review — the power of the Supreme Court to strike down unconstitutional laws."},
+                {q: "The 14th Amendment's most tested clause in social studies exams is:", options: ["The right to bear arms", "Equal protection of the laws", "Quartering of soldiers", "Trial by jury in civil cases"], answer: 1, explanation: "Equal Protection and Due Process clauses of the 14th are central to civil rights cases and incorporation."},
+                {q: "Which event most directly led to the Civil War?", options: ["The Louisiana Purchase", "The election of Abraham Lincoln and secession of Southern states", "The Mexican-American War", "The invention of the cotton gin only"], answer: 1, explanation: "Lincoln's 1860 election triggered secession of 11 states; slavery and states' rights were core causes."},
+                {q: "The Federalist Papers were written to:", options: ["Oppose the Constitution", "Support ratification of the Constitution and explain its principles", "Create the Bill of Rights", "End slavery"], answer: 1, explanation: "Hamilton, Madison, Jay wrote the 85 essays to persuade New York and others to ratify the new Constitution."},
+                {q: "Plessy v. Ferguson (1896) established:", options: ["Judicial review", "Separate but equal as constitutional (later overturned)", "Women's suffrage", "The income tax"], answer: 1, explanation: "Plessy upheld racial segregation under the 'separate but equal' doctrine until Brown (1954)."},
+                {q: "The 15th Amendment (1870) granted voting rights to:", options: ["All women", "Black men", "All citizens over 18", "Immigrants"], answer: 1, explanation: "15th Amendment prohibited denying the vote based on race, color, or previous servitude (Black male suffrage)."},
+                {q: "Which is the best example of checks and balances?", options: ["Congress passes a bill; President vetoes it; Congress overrides with 2/3", "States print their own money", "Supreme Court appoints the President", "Only the House can declare war"], answer: 0, explanation: "Veto/override, appointments, treaties, judicial review are classic checks examples."},
+                {q: "The Iroquois Confederacy is often cited because it:", options: ["Was the first European colony", "Provided a model of federal union and representative government that influenced some Founders", "Fought on the British side exclusively in the Revolution", "Invented the cotton gin"], answer: 1, explanation: "The Iroquois (Haudenosaunee) Great Law of Peace is studied as an early example of confederation and consensus governance."},
+                {q: "The French and Indian War contributed to the Revolution by:", options: ["Giving France control of Canada", "Leaving Britain deeply in debt and leading to new taxes on the colonies", "Ending all Native American alliances", "Creating the Bill of Rights"], answer: 1, explanation: "Britain's victory cost money; Parliament then imposed taxes (Stamp Act, Townshend) without colonial representation."},
+                {q: "Dred Scott v. Sandford (1857) ruled that:", options: ["Slavery was unconstitutional everywhere", "African Americans could not be citizens and Congress could not ban slavery in territories", "The 3/5 Compromise was illegal", "States could secede peacefully"], answer: 1, explanation: "The decision inflamed sectional tensions by declaring the Missouri Compromise unconstitutional and denying Black citizenship."},
+                {q: "Miranda v. Arizona (1966) established:", options: ["The right to vote for 18-year-olds", "That suspects must be informed of their 5th and 6th Amendment rights before custodial interrogation", "Separate but equal in schools", "Judicial review"], answer: 1, explanation: "Miranda warnings protect against self-incrimination and ensure right to counsel; classic criminal procedure case."},
+                {q: "McCulloch v. Maryland (1819) is important because it:", options: ["Outlawed slavery in the territories", "Upheld implied powers and federal supremacy (national bank; states cannot tax federal institutions)", "Created the Electoral College", "Ended Reconstruction"], answer: 1, explanation: "Chief Justice Marshall: 'necessary and proper' clause + Supremacy Clause strengthened national government over states."}
+            ]
+        };
+
+        const checkboxItems = {
+            'us-history': [
+                "Great Compromise & bicameral legislature",
+                "Bill of Rights (first 10 amendments)",
+                "Reconstruction Amendments (13-15)",
+                "Brown v. Board & Civil Rights Act 1964",
+                "Marbury v. Madison (judicial review)",
+                "Federalism & separation of powers",
+                "Iroquois influence & French & Indian War",
+                "Dred Scott & Missouri Compromise line",
+                "Emancipation Proclamation & Gettysburg Address",
+                "Miranda warnings & 14th Amendment incorporation",
+                "McCulloch v. Maryland (implied powers)",
+                "Progressive Era & New Deal expansions of federal role"
+            ]
+        };
+
+        const timelineData = {'us-history': [
+            {id:"1776", year:"1776", text:"Declaration of Independence"},
+            {id:"1787", year:"1787", text:"U.S. Constitution (Great Compromise)"},
+            {id:"1803", year:"1803", text:"Louisiana Purchase"},
+            {id:"1820", year:"1820", text:"Missouri Compromise"},
+            {id:"1854", year:"1854", text:"Kansas-Nebraska Act"},
+            {id:"1861", year:"1861", text:"Civil War begins (Ft. Sumter)"},
+            {id:"1865", year:"1865", text:"13th Amendment + Civil War ends"},
+            {id:"1896", year:"1896", text:"Plessy v. Ferguson"},
+            {id:"1954", year:"1954", text:"Brown v. Board of Education"},
+            {id:"1965", year:"1964-65", text:"Civil Rights Act & Voting Rights Act"}
+        ]};
+
+        function createFlashcards(section) {
+            const container = document.getElementById(`flashcards-${section}`);
+            if (!container) return;
+            container.innerHTML = '';
+            const cards = flashcardsData[section] || [];
+            cards.forEach(cardData => {
+                const card = document.createElement('div');
+                card.className = `flashcard bg-white border border-slate-200 rounded-2xl p-1 shadow-sm study-card`;
+                card.innerHTML = `
+                    <div class="flashcard-inner h-full">
+                        <div class="flashcard-front pastel-bg-blue flex items-center justify-center text-center p-3 text-sm font-medium">
+                            <span>${cardData.front}</span>
+                        </div>
+                        <div class="flashcard-back bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100 flex items-center justify-center text-center p-3 text-xs">
+                            <span class="text-indigo-900">${cardData.back}</span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => card.classList.toggle('flipped'));
+                container.appendChild(card);
+            });
+        }
+
+        function createQuiz(section) {
+            const container = document.getElementById(`quiz-${section}`);
+            if (!container) return;
+            container.innerHTML = '';
+            const questions = quizData[section] || [];
+            questions.forEach((qData, qIndex) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'border border-slate-200 rounded-2xl p-4';
+                qDiv.innerHTML = `
+                    <div class="font-medium text-sm mb-2">${qIndex + 1}. ${qData.q}</div>
+                    <div class="space-y-1.5" id="q-${section}-${qIndex}">
+                        ${qData.options.map((opt, oIndex) => `
+                            <label class="quiz-option flex items-center gap-x-2 border border-slate-200 rounded-xl px-3 py-2 text-sm cursor-pointer">
+                                <input type="radio" name="quiz-${section}-${qIndex}" value="${oIndex}" class="accent-indigo-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div class="explanation hidden mt-2 p-2.5 bg-slate-50 rounded-xl text-xs text-slate-600"></div>
+                `;
+                container.appendChild(qDiv);
+
+                // Immediate feedback on selection (show correct + explanation right away, especially on wrong)
+                const radios = qDiv.querySelectorAll(`input[name="quiz-${section}-${qIndex}"]`);
+                radios.forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const selectedIndex = parseInt(radio.value);
+                        handleInstantFeedback(section, qIndex, selectedIndex, qData, qDiv);
+                    });
+                });
+            });
+            container.dataset.section = section;
+        }
+
+        function handleInstantFeedback(section, qIndex, selectedIndex, qData, qDiv) {
+            const optionsContainer = qDiv.querySelector(`#q-${section}-${qIndex}`);
+            const explanationDiv = qDiv.querySelector('.explanation');
+            const isCorrect = selectedIndex === qData.answer;
+
+            // Disable all radios for this question
+            const allRadios = optionsContainer.querySelectorAll('input');
+            allRadios.forEach(r => r.disabled = true);
+
+            // Style options immediately
+            const allLabels = optionsContainer.querySelectorAll('label');
+            allLabels.forEach((label, idx) => {
+                if (idx === qData.answer) {
+                    label.classList.add('!bg-emerald-100', '!border-emerald-300');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    label.classList.add('!bg-red-100', '!border-red-300');
+                }
+            });
+
+            // Show explanation immediately
+            explanationDiv.innerHTML = `<span class="${isCorrect ? 'text-emerald-600' : 'text-red-600'} font-semibold">${isCorrect ? 'Correct!' : 'Not quite.'}</span> ${qData.explanation}`;
+            explanationDiv.classList.remove('hidden');
+
+            // Update live score
+            updateLiveScore(section);
+        }
+
+        function updateLiveScore(section) {
+            const container = document.getElementById(`quiz-${section}`);
+            if (!container) return;
+            const questions = quizData[section];
+            let correctCount = 0;
+            let answeredCount = 0;
+            questions.forEach((qData, qIndex) => {
+                const optionsContainer = document.getElementById(`q-${section}-${qIndex}`);
+                if (!optionsContainer) return;
+                const selectedRadio = optionsContainer.querySelector(`input[name="quiz-${section}-${qIndex}"]:checked`);
+                if (selectedRadio) {
+                    answeredCount++;
+                    const sel = parseInt(selectedRadio.value);
+                    if (sel === qData.answer) correctCount++;
+                }
+            });
+            const scoreEl = document.getElementById(`quiz-${section}-score`);
+            if (scoreEl && answeredCount > 0) {
+                const percent = Math.round((correctCount / answeredCount) * 100);
+                scoreEl.innerHTML = `<span class="px-3 py-1 rounded-2xl ${percent >= 75 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${correctCount}/${answeredCount} • ${percent}%</span>`;
+            }
+        }
+
+        function checkQuiz(section) {
+            const container = document.getElementById(`quiz-${section}`);
+            if (!container) return;
+            const questions = quizData[section];
+            let correctCount = 0;
+            questions.forEach((qData, qIndex) => {
+                const optionsContainer = document.getElementById(`q-${section}-${qIndex}`);
+                if (!optionsContainer) return;
+                const selectedRadio = optionsContainer.querySelector(`input[name="quiz-${section}-${qIndex}"]:checked`);
+                const explanationDiv = optionsContainer.parentElement.querySelector('.explanation');
+                if (!selectedRadio) {
+                    explanationDiv.innerHTML = `<span class="text-orange-600 font-medium">Please select an answer.</span>`;
+                    explanationDiv.classList.remove('hidden');
+                    return;
+                }
+                const selectedIndex = parseInt(selectedRadio.value);
+                const isCorrect = selectedIndex === qData.answer;
+                if (isCorrect) correctCount++;
+                const allLabels = optionsContainer.querySelectorAll('label');
+                allLabels.forEach((label, idx) => {
+                    const radio = label.querySelector('input');
+                    radio.disabled = true;
+                    if (idx === qData.answer) {
+                        label.classList.add('!bg-emerald-100', '!border-emerald-300');
+                    } else if (idx === selectedIndex && !isCorrect) {
+                        label.classList.add('!bg-red-100', '!border-red-300');
+                    }
+                });
+                explanationDiv.innerHTML = `<span class="${isCorrect ? 'text-emerald-600' : 'text-red-600'} font-semibold">${isCorrect ? 'Correct!' : 'Not quite.'}</span> ${qData.explanation}`;
+                explanationDiv.classList.remove('hidden');
+            });
+            const scoreEl = document.getElementById(`quiz-${section}-score`);
+            const percent = Math.round((correctCount / questions.length) * 100);
+            if (scoreEl) {
+                scoreEl.innerHTML = `<span class="px-3 py-1 rounded-2xl ${percent >= 75 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${correctCount}/${questions.length} • ${percent}%</span>`;
+            }
+            if (percent === 100) {
+                // simple confetti
+                const colors = ['#6366f1', '#a78bfa', '#f472b6', '#34d399'];
+                for (let i = 0; i < 28; i++) {
+                    const piece = document.createElement('div');
+                    piece.style.position = 'fixed';
+                    piece.style.zIndex = '9999';
+                    piece.style.width = '8px';
+                    piece.style.height = '8px';
+                    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.left = Math.random() * window.innerWidth + 'px';
+                    piece.style.top = '-10px';
+                    piece.style.opacity = Math.random() + 0.6;
+                    document.body.appendChild(piece);
+                    const duration = 1400 + Math.random() * 900;
+                    const angle = Math.random() * 70 + 55;
+                    piece.animate([
+                        { transform: `translateY(0) rotate(0deg)`, opacity: piece.style.opacity },
+                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${angle * 6}deg)`, opacity: 0 }
+                    ], { duration: duration, easing: 'cubic-bezier(.22,1,.3,1)' }).onfinish = () => piece.remove();
+                }
+            }
+        }
+
+        function resetQuiz(section) {
+            const container = document.getElementById(`quiz-${section}`);
+            if (!container) return;
+            createQuiz(section);
+            if (typeof createFlashcards === 'function') createFlashcards(section);
+            if (typeof initTimeline === 'function') initTimeline(section);
+            const scoreEl = document.getElementById(`quiz-${section}-score`);
+            if (scoreEl) scoreEl.textContent = '';
+        }
+
+        function createCheckboxes(section) {
+            const container = document.getElementById(`checkboxes-${section}`);
+            if (!container) return;
+            container.innerHTML = '';
+            const items = checkboxItems[section] || [];
+            const saved = JSON.parse(localStorage.getItem(`praxisCheckboxes-${section}`) || '{}');
+            items.forEach((item, idx) => {
+                const id = `cb-${section}-${idx}`;
+                const checked = saved[id] ? 'checked' : '';
+                const div = document.createElement('label');
+                div.className = 'flex items-center gap-x-2 cursor-pointer';
+                div.innerHTML = `<input type="checkbox" id="${id}" ${checked} class="accent-indigo-600"> <span class="text-sm">${item}</span>`;
+                const input = div.querySelector('input');
+                input.addEventListener('change', () => {
+                    saved[id] = input.checked;
+                    localStorage.setItem(`praxisCheckboxes-${section}`, JSON.stringify(saved));
+                    updateGlobalProgress();
+                });
+                container.appendChild(div);
+            });
+        }
+
+        function updateGlobalProgress() {
+            // simple per-page version
+            console.log('%c[US History Module] Progress saved to localStorage for this page.', 'color:#64748b');
+        }
+
+        function initializeAll() {
+            initTailwind();
+            createFlashcards('us-history');
+            createQuiz('us-history');
+            createCheckboxes('us-history');
+            // Dark mode full
+            setupDarkMode();
+            console.log('%c[US History Module] Ready.', 'color:#64748b');
+        }
+
+        // Dark mode (consistent)
+        function setupDarkMode() {
+            const toggle = document.getElementById('dark-toggle');
+            const html = document.documentElement;
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                if (toggle) toggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            }
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    html.classList.toggle('dark');
+                    const isDark = html.classList.contains('dark');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    toggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+                });
+            }
+        }
+
+        // Timeline drag & drop (chronological ordering for "change over time" essays)
+        function initTimeline(section) {
+            const container = document.getElementById(`timeline-${section}`);
+            if (!container || !timelineData[section]) return;
+            const events = timelineData[section];
+            window[`correctTimeline_${section}`] = events.map(e => e.id);
+            window[`currentTimeline_${section}`] = events.map(e => e.id);
+            window[`revealYears_${section}`] = false;
+            shuffleTimeline(section);  // always start shuffled so it's a real challenge (never show correct order on load)
+        }
+        function renderTimeline(section) {
+            const container = document.getElementById(`timeline-${section}`);
+            if (!container) return;
+            const events = timelineData[section];
+            let order = window[`currentTimeline_${section}`] || events.map(e => e.id);
+            const revealYears = !!window[`revealYears_${section}`];
+            container.innerHTML = '';
+            order.forEach(id => {
+                const ev = events.find(e => e.id === id);
+                if (!ev) return;
+                const div = document.createElement('div');
+                div.className = 'timeline-item bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm flex gap-x-3 cursor-grab active:cursor-grabbing shadow-sm hover:border-emerald-200 touch-none select-none';
+                div.draggable = true;
+                div.dataset.id = ev.id;
+                const y = revealYears ? ev.year : '????';
+                const yc = revealYears ? 'text-emerald-700' : 'text-slate-400';
+                div.innerHTML = `<div class="font-semibold ${yc} w-14 sm:w-16 flex-shrink-0 tabular-nums">${y}</div><div class="flex-1">${ev.text}</div>`;
+                div.addEventListener('dragstart', (e) => {
+                    div.classList.add('dragging', 'opacity-60');
+                    e.dataTransfer.setData('text/plain', ev.id);
+                });
+                div.addEventListener('dragend', () => {
+                    div.classList.remove('dragging', 'opacity-60');
+                    updateCurrentOrderFromDOM(section);
+                });
+
+                // Touch support for iPhone, iPad, Android (basic reordering)
+                div.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    div.classList.add('dragging', 'opacity-60');
+                    window[`touchDragging_${section}`] = div;
+                }, {passive: false});
+
+                container.appendChild(div);
+            });
+            container.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                const dragging = container.querySelector('.dragging');
+                if (!dragging) return;
+                const afterElement = getDragAfterElement(container, e.clientY);
+                if (afterElement == null) {
+                    container.appendChild(dragging);
+                } else {
+                    container.insertBefore(dragging, afterElement);
+                }
+            });
+            container.addEventListener('drop', (e) => {
+                e.preventDefault();
+                updateCurrentOrderFromDOM(section);
+            });
+
+            // Touch move/end for mobile devices
+            container.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const dragging = window[`touchDragging_${section}`];
+                if (!dragging) return;
+                const touch = e.touches[0];
+                const afterElement = getDragAfterElement(container, touch.clientY);
+                if (afterElement == null) {
+                    container.appendChild(dragging);
+                } else if (afterElement !== dragging) {
+                    container.insertBefore(dragging, afterElement);
+                }
+            }, {passive: false});
+
+            container.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                const dragging = window[`touchDragging_${section}`];
+                if (dragging) {
+                    dragging.classList.remove('dragging', 'opacity-60');
+                    updateCurrentOrderFromDOM(section);
+                    window[`touchDragging_${section}`] = null;
+                }
+            }, {passive: false});
+        }
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.timeline-item:not(.dragging)')];
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+        function updateCurrentOrderFromDOM(section) {
+            const container = document.getElementById(`timeline-${section}`);
+            if (!container) return;
+            const ids = [...container.querySelectorAll('.timeline-item')].map(el => el.dataset.id);
+            window[`currentTimeline_${section}`] = ids;
+        }
+        function shuffleTimeline(section) {
+            const container = document.getElementById(`timeline-${section}`);
+            if (!container) return;
+            let order = [...(window[`currentTimeline_${section}`] || timelineData[section].map(e => e.id))];
+            for (let i = order.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [order[i], order[j]] = [order[j], order[i]];
+            }
+            window[`currentTimeline_${section}`] = order;
+            window[`revealYears_${section}`] = false;
+            renderTimeline(section);
+            const fb = document.getElementById(`timeline-${section}-feedback`);
+            if (fb) fb.textContent = '';
+        }
+        function checkTimelineOrder(section) {
+            const container = document.getElementById(`timeline-${section}`);
+            const fb = document.getElementById(`timeline-${section}-feedback`);
+            if (!container || !fb) return;
+            const current = window[`currentTimeline_${section}`] || [];
+            const correct = window[`correctTimeline_${section}`] || [];
+            let correctCount = 0;
+            const items = container.querySelectorAll('.timeline-item');
+            items.forEach((item, idx) => {
+                item.classList.remove('!border-emerald-300', '!border-red-300', 'bg-emerald-50', 'bg-red-50');
+                if (current[idx] === correct[idx]) {
+                    correctCount++;
+                    item.classList.add('!border-emerald-300', 'bg-emerald-50');
+                } else {
+                    item.classList.add('!border-red-300', 'bg-red-50');
+                }
+            });
+            window[`revealYears_${section}`] = true;
+            const events = timelineData[section];
+            items.forEach(item => {
+                const id = item.dataset.id;
+                const ev = events.find(e => e.id === id);
+                if (ev) {
+                    const ydiv = item.querySelector('div:first-child');
+                    if (ydiv) {
+                        ydiv.textContent = ev.year;
+                        ydiv.classList.remove('text-slate-400');
+                        ydiv.classList.add('text-emerald-700');
+                    }
+                }
+            });
+            const percent = Math.round((correctCount / correct.length) * 100);
+            fb.innerHTML = `<span class="${correctCount === correct.length ? 'text-emerald-600' : 'text-amber-600'}">${correctCount}/${correct.length} correct (${percent}%) ${correctCount === correct.length ? '— Great for essay sequencing!' : ''}</span>`;
+        }
+        function showCorrectTimeline(section) {
+            const container = document.getElementById(`timeline-${section}`);
+            const fb = document.getElementById(`timeline-${section}-feedback`);
+            if (!container) return;
+            const events = timelineData[section];
+            const correct = window[`correctTimeline_${section}`] || events.map(e => e.id);
+            window[`revealYears_${section}`] = true;
+            container.innerHTML = '';
+            correct.forEach(id => {
+                const ev = events.find(e => e.id === id);
+                if (!ev) return;
+                const div = document.createElement('div');
+                div.className = 'timeline-item bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-sm flex gap-x-3';
+                div.innerHTML = `<div class="font-semibold text-emerald-700 w-14 sm:w-16 flex-shrink-0 tabular-nums">${ev.year}</div><div class="flex-1">${ev.text}</div>`;
+                container.appendChild(div);
+            });
+            if (fb) fb.innerHTML = `<span class="text-emerald-600">Correct order shown above.</span>`;
+        }
+
+        initTimeline('us-history');
+        window.onload = initializeAll;
+    </script>
+</body>
+</html>

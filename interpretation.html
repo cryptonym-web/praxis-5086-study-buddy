@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interpretation &amp; Essays • Sample Questions &amp; Model Answers • Praxis 5086 Study Buddy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .heading-font { font-family: 'Poppins', system_ui, sans-serif; font-weight: 600; }
+        .study-card { transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow 0.2s; }
+        .study-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05); }
+        .flashcard { perspective: 1000px; cursor: pointer; min-height: 140px; }
+        .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); transform-style: preserve-3d; }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+        .flashcard-back { transform: rotateY(180deg); }
+        .video-thumb { position: relative; width: 100%; padding-bottom: 56.25%; background-size: cover; background-position: center; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); cursor: pointer; text-decoration: none; color: inherit; display: block; }
+        .video-thumb .play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.875rem; gap: 0.5rem; }
+        .video-thumb:hover .play-overlay { background: rgba(0,0,0,0.55); }
+        details summary { cursor: pointer; user-select: none; }
+        details summary:hover { text-decoration: underline; }
+
+        /* Dark mode support */
+        html.dark body { background-color: #0f172a; color: #e2e8f0; }
+        html.dark .bg-white { background-color: #1e2937; }
+        html.dark .text-slate-600, html.dark .text-slate-500 { color: #94a3b8; }
+        html.dark .border-slate-200 { border-color: #334155; }
+        html.dark .border-rose-300 { border-color: #581c87; }
+        html.dark .border-emerald-300 { border-color: #065f46; }
+        html.dark .bg-emerald-50 { background-color: #064e3b; }
+        html.dark .bg-rose-50 { background-color: #4c1d95; }
+        html.dark .pastel-bg-pink { background-color: #312e81; }
+        html.dark #dark-toggle { background-color: #1e2937; border-color: #334155; color: #94a3b8; }
+        html.dark .mnemonic-card { background-color: #1e2937; border-color: #334155; }
+        html.dark .study-card { background-color: #1e2937; border-color: #334155; }
+        /* (quiz-option styles retained for consistency with other pages; no quiz on this page) */
+        html.dark .explanation { background-color: #1e2937; color: #e2e8f0; }
+        html.dark .text-emerald-600 { color: #34d399 !important; }
+        html.dark .text-emerald-700 { color: #10b981 !important; }
+        html.dark .text-red-600 { color: #f87171 !important; }
+        html.dark .bg-rose-50 { background-color: #4c1d95; }
+        html.dark .border-rose-100 { border-color: #581c87; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div class="bg-emerald-600 text-white text-xs py-1 px-3 text-center">✅ Dedicated page: Praxis 5086 Interpretation &amp; Constructed Response (25%) • 15 sample short-content essay questions + full model answers • Focus on real CR prompts &amp; strong responses • <a href="index.html" class="underline text-white">Back to hub</a></div>
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-screen-xl mx-auto px-4 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <a href="index.html" class="flex items-center gap-x-2 font-bold text-xl heading-font tracking-tight">← Praxis 5086 Hub</a>
+                <span class="text-slate-400">|</span>
+                <span class="font-semibold">Interpretation &amp; Essays (Sample Questions + Models)</span>
+            </div>
+            <div class="flex items-center gap-x-2 text-sm">
+                <button id="dark-toggle" class="flex items-center justify-center w-8 h-8 bg-white border border-slate-200 text-slate-600 rounded-2xl hover:bg-slate-100 text-sm ml-1" title="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-screen-xl mx-auto px-4 py-6">
+        <div class="flex items-center gap-x-4 mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-rose-500 to-pink-600 rounded-2xl flex items-center justify-center text-white text-3xl overflow-hidden">
+                <img src="images/mlk.jpg" alt="Cute cartoon Martin Luther King Jr." style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div>
+                <h1 class="text-4xl heading-font">Interpretation Skills &amp; Constructed Response</h1>
+                <div class="text-sm text-slate-600">25% of exam (3 short content essays) • Sample questions + model answers focus</div>
+            </div>
+        </div>
+
+        <div class="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-2xl text-sm">
+            <strong>What the test actually wants:</strong> Analyzing sources (sourcing, contextualization, corroboration), using specific evidence from the stimulus + outside knowledge, cross-disciplinary connections, and writing clear structured short responses.
+            <strong>What it does NOT test:</strong> Pure creative writing, unsupported opinion, or long formal essays.
+        </div>
+
+        <div class="study-card bg-white border border-slate-200 rounded-3xl p-6 fun-shadow mb-6">
+            <!-- High-Yield Summary (kept brief, focused on what the essays test) -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-2 flex items-center gap-x-2"><i class="fa-solid fa-list-check text-rose-500"></i> High-Yield Summary</h3>
+                <div class="grid md:grid-cols-2 gap-x-6 gap-y-1.5 text-sm bite-size">
+                    <ul class="space-y-1">
+                        <li class="content-bullet"><details class="inline"><summary class="cursor-pointer text-rose-600 hover:underline font-semibold">Core Task</summary>Read &amp; interpret social studies materials (maps, charts, quotations, political cartoons, photos, timelines). Draw inferences and place in context. Cross-disciplinary links are heavily rewarded.</details></li>
+                        <li class="content-bullet"><details class="inline"><summary class="cursor-pointer text-rose-600 hover:underline font-semibold">What Scorers Want</summary>Clear position/thesis on the prompt, specific evidence from the provided source + outside knowledge, and analysis explaining why it matters or the impact.</details></li>
+                    </ul>
+                    <ul class="space-y-1">
+                        <li class="content-bullet"><details class="inline"><summary class="cursor-pointer text-rose-600 hover:underline font-semibold">Common Stimuli</summary>Primary source excerpts, maps showing patterns or change, political cartoons, data tables/charts, photos or diagrams.</details></li>
+                        <li class="content-bullet"><details class="inline"><summary class="cursor-pointer text-rose-600 hover:underline font-semibold">Time</summary>~10 minutes per question. Read the source/stimulus carefully twice before writing.</details></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Videos (kept for analysis practice) -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-3 flex items-center gap-x-2"><i class="fa-brands fa-youtube text-red-500"></i> Video Vault (source analysis practice)</h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <div class="text-xs font-semibold mb-1.5 text-red-600">Civil Rights source analysis • ~8 min</div>
+                        <a class="video-thumb" href="https://www.youtube.com/watch?v=kbwsF-A2sTg" target="_blank" style="background-image: url(https://img.youtube.com/vi/kbwsF-A2sTg/hqdefault.jpg)">
+                            <div class="play-overlay"><i class="fa-solid fa-play"></i> Watch</div>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=kbwsF-A2sTg" target="_blank" class="text-[10px] mt-1 text-indigo-600 hover:underline block">Practice analyzing sources</a>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold mb-1.5 text-red-600">Constitution for interpretation • ~9 min</div>
+                        <a class="video-thumb" href="https://www.youtube.com/watch?v=bO7FQsCcbD8" target="_blank" style="background-image: url(https://img.youtube.com/vi/bO7FQsCcbD8/hqdefault.jpg)">
+                            <div class="play-overlay"><i class="fa-solid fa-play"></i> Watch</div>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=bO7FQsCcbD8" target="_blank" class="text-[10px] mt-1 text-indigo-600 hover:underline block">Doc analysis practice</a>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold mb-1.5 text-red-600">Source analysis tips • ~7 min</div>
+                        <a class="video-thumb" href="https://www.youtube.com/watch?v=kCCmuftyj8A" target="_blank" style="background-image: url(https://img.youtube.com/vi/kCCmuftyj8A/hqdefault.jpg)">
+                            <div class="play-overlay"><i class="fa-solid fa-play"></i> Watch</div>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=kCCmuftyj8A" target="_blank" class="text-[10px] mt-1 text-indigo-600 hover:underline block">Stimulus practice</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcards (analysis focused) -->
+            <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-3 flex items-center gap-x-2"><i class="fa-solid fa-sync text-emerald-500"></i> Interactive Flashcards (click/tap to flip)</h3>
+                <div id="flashcards-interpretation" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Key Analysis Skills Mastered</span>
+                </div>
+                <div id="checkboxes-interpretation" class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 text-sm"></div>
+            </div>
+        </div>
+
+        <!-- 15 Sample Questions + Model Answers (PRIMARY FOCUS) -->
+        <div class="bg-white border-2 border-rose-300 rounded-3xl p-6 fun-shadow">
+            <h2 class="text-2xl heading-font mb-1 flex items-center gap-x-2"><i class="fa-solid fa-pen-nib text-rose-600"></i> 15 Sample Constructed Response Questions &amp; Model Answers</h2>
+            <div class="mb-3 p-3 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-slate-700">
+                <strong>Real 5086 CR section:</strong> 3 short content essays (25% of exam), ~10 minutes each. No official word count—ETS cares about quality. Strong/passing responses typically include: (1) a clear position on the prompt, (2) specific evidence quoted or closely paraphrased from the <em>provided source/stimulus</em>, (3) 1–2 pieces of relevant outside knowledge, (4) analysis of significance/impact, and (5) at least one cross-disciplinary connection. The models below are slightly expanded for teaching clarity; on the actual test, concise 1–2 paragraph handwritten answers that hit those elements can earn full credit.
+            </div>
+            <p class="text-sm text-slate-600 mb-4">These match the style and difficulty of actual Praxis 5086 short content essays. Prompts are based on common exam themes (primary sources, visual stimuli, cross-disciplinary analysis). Each model answer demonstrates a high-scoring approach: clear position, specific evidence from the source, relevant outside knowledge, and analysis of significance. Click each to reveal the example response.</p>
+
+            <div class="space-y-3" id="sample-essays">
+                <!-- Populated by JS at bottom -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function initTailwind() {}
+
+        const flashcardsData = {
+            'interpretation': [
+                { front: "Sourcing", back: "Who created it? When? Audience/purpose? Possible bias?" },
+                { front: "Contextualization", back: "Place the source in its broader time, place, and setting" },
+                { front: "Corroboration", back: "Compare with other evidence to support or qualify claims" },
+                { front: "Close Reading", back: "Word choice, tone, what is shown vs. omitted" },
+                { front: "Cross-Disciplinary Link", back: "Connect the source to at least two content areas" },
+                { front: "Primary vs Secondary", back: "Primary = created at the time by someone who experienced it" },
+                { front: "Inference", back: "Logical conclusion drawn from evidence in the source" },
+                { front: "Stimulus Types", back: "Quotes, maps, charts, cartoons, photos, data tables" }
+            ]
+        };
+
+        const checkboxItems = {
+            'interpretation': [
+                "Sourcing (who/when/purpose/bias)",
+                "Contextualization (broader setting)",
+                "Corroboration (other evidence)",
+                "Close reading (word choice, omission)",
+                "Cross-disciplinary connections (at least 2 areas)",
+                "Primary vs secondary sources",
+                "Stimulus analysis (maps/charts/cartoons/quotes)",
+                "Using specific evidence from the source",
+                "Adding relevant outside knowledge",
+                "Analysis of significance/impact",
+                "Connecting to multiple disciplines",
+                "Avoiding pure summary"
+            ]
+        };
+
+        const sampleEssays = [
+            {
+                id: 1,
+                prompt: "Using the provided excerpt from the Declaration of Independence, explain how it reflects Enlightenment ideas and influenced later U.S. government principles or civil rights developments.",
+                model: "The Declaration of Independence (1776) directly applies Enlightenment natural rights philosophy, particularly John Locke's ideas of life, liberty, and property, to justify separation from Britain and to establish core principles of American government.\n\nEvidence from source: The text asserts that 'all men are created equal' and are 'endowed by their Creator with certain unalienable Rights' including 'Life, Liberty and the pursuit of Happiness.' It further states that governments derive 'their just powers from the consent of the governed' and that when a government becomes destructive of these ends, 'it is the Right of the People to alter or to abolish it.'\n\nOutside knowledge + cross link: These ideas shaped the Constitution's Preamble ('We the People') and Bill of Rights. They connect to Government/Civics through popular sovereignty and limited government, and to US History through the Reconstruction Amendments and the Civil Rights Movement (e.g., the 14th Amendment's equal protection clause and Martin Luther King's use of the Declaration in the 'I Have a Dream' speech).\n\nAnalysis: By grounding independence in universal natural rights rather than British tradition or divine right of kings, the Declaration provided an enduring ideological foundation that later reformers could invoke to demand equality and expanded rights."
+            },
+            {
+                id: 2,
+                prompt: "Analyze the map or chart provided (typical: 1850s free vs. slave states or sectional economic data). How does the source illustrate growing sectional tensions over slavery and what were the political and economic consequences?",
+                model: "The source (a typical 1850s map or chart contrasting free and slave states or showing economic differences) reveals deepening economic and political sectionalism that made compromise increasingly difficult and helped precipitate the Civil War.\n\nEvidence from source: The map or data highlights the Missouri Compromise line, the balance in the Senate, and the concentration of plantation agriculture (and thus slavery) in the South versus industrial and free-labor economies in the North.\n\nOutside knowledge + cross link: Economically, the South's 'King Cotton' plantation system depended on enslaved labor and clashed with Northern wage labor and free-soil ideology (Economics). Politically, the Great Compromise and 3/5 Compromise had given the South disproportionate power; new territories threatened that balance (Government). The Kansas-Nebraska Act (1854) replaced the old line with popular sovereignty, leading to 'Bleeding Kansas' violence (US History).\n\nAnalysis: The visual makes clear that geography and economic systems created irreconcilable interests. Political compromises could no longer contain the conflict after 1850, leading directly to secession and war."
+            },
+            {
+                id: 3,
+                prompt: "Using the excerpt from Brown v. Board of Education or a related primary source, discuss how the decision advanced civil rights and altered the relationship between the federal government and the states.",
+                model: "Brown v. Board of Education (1954) overturned Plessy v. Ferguson (1896) and declared that segregated public schools were unconstitutional under the 14th Amendment's Equal Protection Clause, significantly strengthening federal authority over state and local practices in civil rights.\n\nEvidence from source: Chief Justice Warren's opinion stated that 'separate educational facilities are inherently unequal' and that segregation generates 'a feeling of inferiority' with lasting psychological effects.\n\nOutside knowledge + cross link: The 14th Amendment (1868) was passed during Reconstruction to protect freed slaves. Brown gave it new life through judicial review (Marbury lineage) and incorporation. It energized the modern Civil Rights Movement (Montgomery Bus Boycott, Civil Rights Act 1964, Voting Rights Act 1965) — US History. It also reflects Government principles of federalism and the role of the courts in protecting individual rights against state action.\n\nAnalysis: Brown marked the moment when the federal judiciary became the primary engine for dismantling state-sponsored Jim Crow, shifting the federalism balance toward national protection of individual rights and setting the stage for further legislation and enforcement."
+            },
+            {
+                id: 4,
+                prompt: "Using a supply/demand graph or description of a market intervention (such as a tariff or price control), explain the economic effects on producers, consumers, and overall efficiency. Connect to a real historical or policy example.",
+                model: "A binding price ceiling such as rent control set below equilibrium creates a shortage (quantity demanded exceeds quantity supplied), harms some consumers who cannot find housing, benefits current tenants, reduces landlords' incentive to supply or maintain units, and creates deadweight loss (inefficiency).\n\nEvidence from source: The graph or description shows the controlled price below the intersection of supply and demand curves, with a clear gap between quantity supplied and quantity demanded.\n\nOutside knowledge + cross link: Classic historical examples include 1970s New York rent controls or post-WWII European price controls (Economics + US/World History). Geographically, such controls are more common in high-demand coastal cities and affect migration patterns (Geography). Government policy at the local or state level (federalism) creates these interventions, which then have behavioral effects on mobility and black markets (Behavioral Sciences).\n\nAnalysis: While intended to increase affordability for some, the policy reduces the total housing stock over time and misallocates units, showing how well-intentioned government intervention in markets can produce unintended consequences."
+            },
+            {
+                id: 5,
+                prompt: "Using a map of the Silk Road or Columbian Exchange (or an excerpt describing trade), explain the political, economic, and cultural effects of the exchange and connect to later historical developments.",
+                model: "The Silk Road / Columbian Exchange facilitated massive diffusion of goods, ideas, religions, technologies, and diseases that reshaped economies, populations, and cultures across hemispheres and laid foundations for later European imperialism and modern globalization.\n\nEvidence from source: The map or description shows routes and lists exchanged items (silk, spices, potatoes, maize, horses, smallpox) with arrows indicating direction and scale.\n\nOutside knowledge + cross link: American crops caused population booms in Europe and Asia; diseases killed large portions of Native populations, enabling conquest (World History). Economically, new crops transformed diets and labor systems (Economics). Politically, the exchanges contributed to the rise of powerful European states and mercantilist empires (Government). Geographically, human-environment interaction changed dramatically as crops moved to new biomes.\n\nAnalysis: These exchanges created the first truly global economy and set the stage for the unequal power dynamics and cultural mixing that characterized the Age of Imperialism and continue today."
+            },
+            {
+                id: 6,
+                prompt: "Using an Enlightenment quotation (Locke, Montesquieu, or Rousseau) or excerpt from the U.S. Constitution or Declaration, analyze how political theory influenced the structure of U.S. government and a later civil rights or policy development.",
+                model: "Enlightenment ideas of natural rights, separation of powers, and social contract directly shaped the U.S. Constitution's structure (three branches, checks and balances, Bill of Rights) and provided the ideological foundation for later expansions of rights via the 14th Amendment and landmark court decisions.\n\nEvidence from source: A quote about natural rights or separation of powers from the Declaration or Constitution is cited specifically.\n\nOutside knowledge + cross link: Locke heavily influenced Jefferson and the Declaration, as well as the 5th and 14th Amendments (US History). Montesquieu's separation of powers is explicit in Articles I–III (Government). This framework later enabled Brown v. Board and other civil rights cases through judicial review and equal protection.\n\nAnalysis: The theoretical foundation allowed the Constitution to function as a 'living document' through amendment and interpretation, enabling major expansions of individual rights over time."
+            },
+            {
+                id: 7,
+                prompt: "Using a chart of population pyramids, migration data, or a description of urbanization, analyze the demographic patterns and their economic, political, and geographic consequences.",
+                model: "Rapid urbanization and migration (push factors such as rural poverty, war, or drought; pull factors such as jobs and freedom) create concentrated populations that strain infrastructure, alter political power through apportionment and urban vs. rural interests, and transform human-environment relationships.\n\nEvidence from source: The chart or description shows youth bulges, rapid city growth, or specific push/pull factors with numbers or arrows.\n\nOutside knowledge + cross link: The Great Migration of African Americans from the rural South to Northern cities reshaped politics, culture, and economies in both regions (US History). Urbanization creates new environmental pressures and changes economic activity from primary to secondary/tertiary sectors (Economics + Geography). It also affects government through redistricting and the rise of machine politics (Government).\n\nAnalysis: Demographic shifts are a powerful driver of social and political change; the 20th-century Great Migration is a clear example of how push/pull factors and urbanization reshaped American society and policy."
+            },
+            {
+                id: 8,
+                prompt: "Using a description or excerpt about classical or operant conditioning (Pavlov or Skinner) or a conformity/obedience study (Asch or Milgram), explain the concept and its application to education, policy, or social movements.",
+                model: "Classical conditioning (Pavlov) demonstrates learning through association of a neutral stimulus with an unconditioned stimulus, producing a conditioned response. Operant conditioning (Skinner) shows how reinforcement and punishment shape voluntary behavior. These principles have been applied in education, advertising, and behavior modification programs.\n\nEvidence from source: The description of the bell-food-salivation sequence or the Skinner box reward/punishment setup is referenced specifically.\n\nOutside knowledge + cross link: In education policy, behaviorist techniques influenced classroom management and early 'teaching machines.' In US History and Government, propaganda during wartime used association techniques. In Behavioral Sciences and Sociology, these experiments help explain socialization and social control (cross link to Government institutions and Economics consumer behavior).\n\nAnalysis: While powerful for explaining observable behavior change, these theories have limitations when applied to complex human motivation and must be considered alongside cognitive and cultural factors."
+            },
+            {
+                id: 9,
+                prompt: "Using a primary source excerpt (e.g., Gettysburg Address, Emancipation Proclamation, or a political cartoon on Reconstruction), explain how it reflects political and social tensions of its time and connects to later civil rights developments.",
+                model: "Lincoln's Gettysburg Address (1863) reframed the Civil War as a test of whether a nation 'conceived in Liberty, and dedicated to the proposition that all men are created equal' can long endure, directly tying the conflict to the unfulfilled promise of the Declaration and setting the stage for the 13th–15th Amendments.\n\nEvidence from source: Specific phrases such as 'all men are created equal,' 'new birth of freedom,' and 'government of the people, by the people, for the people' are quoted or closely paraphrased.\n\nOutside knowledge + cross link: The Address connects to the Emancipation Proclamation and the Reconstruction Amendments (US History). It reflects Government principles of popular sovereignty and equality under law. Later, the language was invoked by Martin Luther King Jr. and the Civil Rights Movement (cross link to Behavioral Sciences socialization of national ideals and Geography of the South).\n\nAnalysis: By elevating the war's purpose beyond merely preserving the Union to a moral crusade for equality, the Address provided powerful rhetoric that reformers could use for the next century."
+            },
+            {
+                id: 10,
+                prompt: "Using a stimulus (political cartoon on interest groups/lobbying, an electoral college map, or a comparative government description), explain how interest groups or election structures affect policy-making and democratic representation.",
+                model: "Interest groups (through lobbying, PACs, and grassroots mobilization) and features of the U.S. electoral system such as winner-take-all in most states give disproportionate influence to certain organized interests and smaller states, affecting which policies receive attention and how representative the system feels to average citizens.\n\nEvidence from source: The cartoon showing money or access, or the map illustrating electoral votes versus population, is specifically described.\n\nOutside knowledge + cross link: Interest group influence raises questions of equal access in a democracy (Government). Economically, regulated industries lobby heavily (Economics). In US History, the evolution from elite politics to mass politics and later campaign finance reforms shows ongoing tension. Behavioral Sciences helps explain how media and socialization affect which groups citizens join or trust.\n\nAnalysis: While the First Amendment protects the right to petition government, the scale of modern lobbying creates real concerns about equality of political access and representation."
+            },
+            {
+                id: 11,
+                prompt: "Using a map or description of human-environment interaction (irrigation, deforestation, urbanization, or resource extraction), analyze the patterns and their connections to economic activities and historical events.",
+                model: "Human-environment interaction (one of the Five Themes of Geography) shapes and is shaped by economic activities and historical developments such as settlement patterns, trade routes, and conflicts over resources.\n\nEvidence from source: The map or description shows specific features such as rivers used for irrigation, cities as nodes, or land-use changes with arrows or labels.\n\nOutside knowledge + cross link: The Nile or Mississippi supported early agriculture and civilizations (World/US History). The Industrial Revolution dramatically increased human modification of the environment (World History + Economics). Government policies such as the Homestead Act or modern environmental regulations directly influence these interactions (Government). Behavioral responses include migration decisions and the rise of environmental movements.\n\nAnalysis: Geography is not static background; human choices about the environment create feedback loops that influence politics, economies, and culture over long periods."
+            },
+            {
+                id: 12,
+                prompt: "Using an excerpt from a Supreme Court case (Marbury, McCulloch, Brown, or Miranda) or the Constitution, explain the principle of judicial review or federal supremacy and its impact on the balance of power.",
+                model: "Marbury v. Madison (1803) established judicial review, giving the Supreme Court the power to declare laws unconstitutional and making the judiciary a co-equal branch. McCulloch v. Maryland (1819) reinforced federal supremacy and implied powers, significantly strengthening the national government over the states.\n\nEvidence from source: Marshall's language in Marbury ('It is emphatically the province and duty of the judicial department to say what the law is') or the McCulloch decision on 'necessary and proper' and supremacy is cited.\n\nOutside knowledge + cross link: These cases are central to US History (early national period and federalism evolution) and Government (checks and balances, enumerated vs. implied powers). They connect to later civil rights cases (Brown used judicial review and the 14th Amendment to strike down state segregation laws).\n\nAnalysis: Without these precedents, the Constitution's flexibility and the protection of individual rights against state action would have been far weaker."
+            },
+            {
+                id: 13,
+                prompt: "Using a source on cultural diffusion, ethnocentrism vs. cultural relativism, or socialization agents (family, school, media), explain how culture is learned and transmitted and its effects on institutions or historical change.",
+                model: "Culture is learned through socialization (primarily from family, school, peers, and media) and spreads via diffusion. Ethnocentrism (judging other cultures by one's own standards) can hinder understanding, while cultural relativism promotes analysis within a culture's own context. These processes help explain resistance to or acceptance of major historical changes.\n\nEvidence from source: The description of specific norms, rituals, media influence, or an example of cross-cultural judgment is referenced.\n\nOutside knowledge + cross link: Diffusion of Enlightenment ideas helped spark the American and French Revolutions (World/US History). In Geography, cultural landscapes and language/religion regions result from diffusion. In Government, shared cultural values support (or undermine) institutions such as rule of law. Economics sees the global spread of consumer culture.\n\nAnalysis: Socialization and diffusion are powerful forces but not deterministic; individuals and groups can challenge and change cultural norms, as seen in the Civil Rights Movement and other social transformations."
+            },
+            {
+                id: 14,
+                prompt: "Using a timeline or excerpt describing the MAIN causes of World War I or the Treaty of Versailles, analyze how these factors contributed to World War II and the Cold War.",
+                model: "The MAIN causes (Militarism, Alliances, Imperialism, Nationalism) combined with the harsh terms of the Treaty of Versailles created conditions of resentment, economic instability, and renewed militarism that directly contributed to the rise of totalitarianism, World War II, and the subsequent Cold War division of Europe.\n\nEvidence from source: The timeline shows alliance systems or the arms race; the excerpt quotes the 'war guilt' clause or reparations demands.\n\nOutside knowledge + cross link: Reparations and the Great Depression fueled extremism in Germany (Economics + World History). The weak League of Nations and policy of appeasement are political failures (Government). Redrawn borders in Eastern Europe created new ethnic tensions that became Cold War flashpoints (Geography). Propaganda and extreme nationalism were powerful tools of socialization (Behavioral Sciences).\n\nAnalysis: The failure to resolve underlying tensions after 1918 set the stage for an even more destructive global conflict and a 40-year ideological standoff."
+            },
+            {
+                id: 15,
+                prompt: "Using a stimulus (political cartoon on lobbying or an electoral college/population map, or a description of a parliamentary vs. presidential system), explain how election structures or interest groups affect policy and representation in the U.S. or comparatively.",
+                model: "Features of the U.S. system such as the Electoral College (with winner-take-all in most states) and the influence of organized interest groups give disproportionate power to certain states and well-funded interests, affecting which issues receive priority and how representative the system feels to many citizens. Parliamentary systems differ because the executive is chosen by and can be removed by the legislature.\n\nEvidence from source: The cartoon or map showing electoral votes versus population or lobbying influence is specifically described; the comparative description of systems is referenced.\n\nOutside knowledge + cross link: The Electoral College and lobbying raise ongoing questions of fairness in representation (Government). Economically, industries with resources lobby heavily for favorable regulation (Economics). In US History, expansions of the franchise and later reform efforts show recurring debates about who is represented. Behavioral Sciences helps explain how media and group identity affect political participation.\n\nAnalysis: While constitutional design and the right to petition are protected, the practical effects on equal representation remain a central tension in democratic systems."
+            }
+        ];
+
+        function createFlashcards(section) {
+            const container = document.getElementById(`flashcards-${section}`);
+            if (!container) return;
+            container.innerHTML = '';
+            const cards = flashcardsData[section] || [];
+            cards.forEach(cardData => {
+                const card = document.createElement('div');
+                card.className = `flashcard bg-white border border-slate-200 rounded-2xl p-1 shadow-sm study-card`;
+                card.innerHTML = `
+                    <div class="flashcard-inner h-full">
+                        <div class="flashcard-front pastel-bg-pink flex items-center justify-center text-center p-3 text-sm font-medium">
+                            <span>${cardData.front}</span>
+                        </div>
+                        <div class="flashcard-back bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-100 flex items-center justify-center text-center p-3 text-xs">
+                            <span class="text-rose-900">${cardData.back}</span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => card.classList.toggle('flipped'));
+                container.appendChild(card);
+            });
+        }
+
+        function createCheckboxes(section) {
+            const container = document.getElementById(`checkboxes-${section}`);
+            if (!container) return;
+            container.innerHTML = '';
+            const items = checkboxItems[section] || [];
+            const saved = JSON.parse(localStorage.getItem(`praxisCheckboxes-${section}`) || '{}');
+            items.forEach((item, idx) => {
+                const id = `cb-${section}-${idx}`;
+                const checked = saved[id] ? 'checked' : '';
+                const div = document.createElement('label');
+                div.className = 'flex items-center gap-x-2 cursor-pointer';
+                div.innerHTML = `<input type="checkbox" id="${id}" ${checked} class="accent-rose-600"> <span class="text-sm">${item}</span>`;
+                const input = div.querySelector('input');
+                input.addEventListener('change', () => {
+                    saved[id] = input.checked;
+                    localStorage.setItem(`praxisCheckboxes-${section}`, JSON.stringify(saved));
+                });
+                container.appendChild(div);
+            });
+        }
+
+        function renderSampleEssays() {
+            const container = document.getElementById('sample-essays');
+            if (!container) return;
+            container.innerHTML = sampleEssays.map(essay => `
+                <details class="border border-slate-200 rounded-2xl p-4 bg-white">
+                    <summary class="font-semibold cursor-pointer text-rose-700 hover:underline">${essay.id}. ${essay.prompt}</summary>
+                    <div class="mt-3 p-3 bg-rose-50 border border-rose-100 rounded-xl text-sm whitespace-pre-line">
+                        <strong>Model Answer Example:</strong><br>${essay.model}
+                    </div>
+                </details>
+            `).join('');
+        }
+
+        function initializeAll() {
+            initTailwind();
+            createFlashcards('interpretation');
+            createCheckboxes('interpretation');
+            renderSampleEssays();
+            setupDarkMode();
+            console.log('%c[Interpretation Page] Ready.', 'color:#64748b');
+        }
+
+        // Dark mode (consistent with hub)
+        function setupDarkMode() {
+            const toggle = document.getElementById('dark-toggle');
+            const html = document.documentElement;
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                if (toggle) toggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            }
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    html.classList.toggle('dark');
+                    const isDark = html.classList.contains('dark');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    toggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+                });
+            }
+        }
+
+        window.onload = initializeAll;
+    </script>
+</body>
+</html>
